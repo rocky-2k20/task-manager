@@ -25,10 +25,9 @@ def init_db():
 
 init_db()
 
-# ✅ Home
 @app.route("/")
 def home():
-    return "API Running 🚀"
+    return "Flask API is running 🚀"
 
 # ✅ Add Task
 @app.route("/add-task", methods=["POST"])
