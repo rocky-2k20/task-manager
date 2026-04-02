@@ -29,32 +29,8 @@ init_db()
 def home():
     return "Flask API is running 🚀"
 
-# ✅ Add Task
-@app.route("/add-task", methods=["POST"])
-def add_task():
-    data = request.get_json()
-
-    title = data.get("title")
-    status = "pending"
-    created_at = datetime.now().isoformat()
-
-    if not title:
-        return jsonify({"error": "Title required"}), 400
-
-    conn = sqlite3.connect("tasks.db")
-    cur = conn.cursor()
-
-    cur.execute(
-        "INSERT INTO tasks (title, status, created_at) VALUES (?, ?, ?)",
-        (title, status, created_at)
-    )
-
-    conn.commit()
-    conn.close()
-
-    return jsonify({"message": "Task added successfully"})
-
-    def get_priority(title):
+# ✅ Priority function (FIXED)
+def get_priority(title):
     title = title.lower()
 
     if "urgent" in title or "asap" in title:
@@ -64,10 +40,14 @@ def add_task():
     else:
         return "Medium"
 
-        @app.route("/add-task", methods=["POST"])
+# ✅ Add Task (ONLY ONE VERSION)
+@app.route("/add-task", methods=["POST"])
 def add_task():
-    data = request.json
+    data = request.get_json()
     title = data.get("title")
+
+    if not title:
+        return jsonify({"error": "Title required"}), 400
 
     priority = get_priority(title)
 
